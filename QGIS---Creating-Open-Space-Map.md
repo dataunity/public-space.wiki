@@ -18,4 +18,5 @@ With the new layer selected, click on the pencil icon in the toolbar to turn on 
 The road lines need to be turned into polygons to give them a bit of surface area. Go to Vector->Geoprocessing Tools->Buffer(s). In the dialogue box select the road centre line layer as the 'Input vector layer'. Put 6 for 'Buffer distance'. Under 'Output shapefile' choose an output directory and enter the filename 'RoadCentreLinePolygon'. Make sure 'Add results to canvas' is selected. Press OK to start processing, then close the dialog when done.
 
 ## Create the open spaces polygon
-To do
+Subtract the roads polygon from the open space polygon by going to Vector->Geoprocessing Tools->Difference... . Select the BristolOpenSpace layer as the 'Input vector layer' and the RoadCentreLinePolygon as the 'Difference layer'. Save to file BristolOpenSpaceMinusRoads.
+
