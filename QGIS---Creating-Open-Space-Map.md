@@ -1,0 +1,13 @@
+This is the methodology for creating the map of open spaces in Bristol.
+
+## Get OS Open Maps
+Download the [OS Open Map Local](https://www.ordnancesurvey.co.uk/business-and-government/products/os-open-map-local.html) files from the Ordnance Survey website for the area you're interested in. Bristol is area ST. Unzip the contents.
+
+## Load the roads vector layer
+Open QGIS and add the roads vector layer by going to Layers->Add Layer->Add Vector Layer... then navigate to the 'OSOpenMapLocal (ESRI Shape File) ST/data' directory that you downloaded above and select the file 'ST_Road.shp'. Set the CRS (Coordinate Reference System) to 'OSGB 1936 / British National Grid' (EPSG:27700).
+
+## Create a new layer for Open Space
+Create a new layer to store the open space polygon - Layer->Create Layer->New Shapefile Layer... Select the 'polygon' radio button in the 'type' area, and set the CRS to 'OSGB 1936 / British National Grid' (EPSG:27700).
+
+## Turn the roads lines into polygons
+The road lines need to be turned into polygons to give them a bit of surface area. Go to Vector->Geoprocessing Tools->Buffer(s). In the dialogue box select the road centre line layer as the 'Input vector layer'. Put ? for 'Buffer distance'. Enter a filename to save the results in 'Output shapefile' and make sure 'Add results to canvas' is selected. Press OK to start processing.
